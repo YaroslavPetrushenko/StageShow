@@ -32,3 +32,7 @@
 `/stage media` - список, `/stage reload` - перепроверить папку, `/stage pack [all]` - отправить пак, `/stage list|remove|on|off|color|effect`.
 Права: `stageshow.admin` (команды), `stageshow.place` (ставить/забирать), `stageshow.use` (включать, по умолчанию все).
 Звук слышат те, кто в радиусе в момент старта (позицию внутри трека в Minecraft не перемотать).
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).
