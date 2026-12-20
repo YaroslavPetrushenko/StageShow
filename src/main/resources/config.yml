@@ -1,0 +1,69 @@
+# StageShow - settings.
+# Interface and message language: en (default) or ru.
+# Text lives in lang/en.yml and lang/ru.yml; optional override: plugins/StageShow/lang/<id>.yml
+language: en
+
+# Just drop video and music into plugins/StageShow/media/ (batch or subfolders are fine).
+# After a few seconds the plugin converts everything (ffmpeg required), builds a resource pack and sends it to players.
+
+pack:
+  enabled: true
+  # MANDATORY for hosting: the server's external IP or domain (the one players join), the port below - any free port allocated to you.
+  # Empty = take server-ip from server.properties, and if that is empty too - 127.0.0.1 (only works for playing on this same PC).
+  host: ""
+  # Port of the built-in web server for the resource pack (it must be opened/forwarded!).
+  port: 8765
+  # If the pack is hosted elsewhere - put a direct URL here, then the built-in server is not started.
+  # File to upload: plugins/StageShow/pack/StageShow.zip
+  url: ""
+  force: false
+  # Empty = use the language message prompt.
+  prompt: ""
+
+media:
+  # true - files are visible to all players. false - only the owner and admins (shared files from the media folder are visible to all).
+  users-visible-to-all: false
+  # How often (seconds) to check the media folder for new files.
+  scan-seconds: 10
+  # Command or full path to ffmpeg.
+  ffmpeg: ffmpeg
+  # Mono sound = sound comes from the speaker/screen itself (stereo in Minecraft is heard the same everywhere).
+  mono-audio: true
+  # Frames per second for video on maps (maps are a heavy channel, 8-12 is optimal).
+  video-fps: 10
+  # Max frame width in pixels (an 8-map screen = 1024).
+  video-max-width: 1024
+
+screens:
+  max-width: 12
+  max-height: 8
+  # At what distance (blocks) from the screen a player receives the picture.
+  view-distance: 48
+  # true - black bars instead of stretching the picture.
+  letterbox: true
+  # Ordered dithering: more shades on the 60-color map palette.
+  dither: true
+
+uploads:
+  # Player file uploads: /stage upload (browser page) or /stage upload <direct link>.
+  # Requires a working built-in web server (pack.port open).
+  enabled: true
+  max-file-mb: 200
+  max-files-per-player: 10
+
+limits:
+  # For players without stageshow.admin
+  devices-per-player: 30
+  screens-per-player: 2
+  screen-max-width: 6
+  screen-max-height: 4
+
+crafting:
+  # Crafting recipes for plugin items (lamp, spotlight, projector, speaker, remote).
+  enabled: true
+
+devices:
+  # false - only the owner and admins can control a device. true - any player.
+  public-control: false
+  # Beam particles for spotlights and projectors.
+  beams: true

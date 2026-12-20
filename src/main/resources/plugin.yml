@@ -1,0 +1,28 @@
+name: StageShow
+main: ru.stageshow.StageShow
+version: ${project.version}
+api-version: '1.21'
+author: server
+description: Stage - spotlights, lamps, projectors with video and sound, speakers with music. Drop files into the folder and everything is ready.
+
+commands:
+  stage:
+    description: Control the stage
+    aliases: [ss, stageshow]
+
+permissions:
+  stageshow.admin:
+    description: All /stage commands
+    default: op
+  stageshow.place:
+    description: Place and pick up your devices
+    default: true
+  stageshow.use:
+    description: Toggle your devices and open their panel
+    default: true
+  stageshow.upload:
+    description: Upload your own music and video
+    default: true
+  stageshow.screen:
+    description: Create screens
+    default: true
